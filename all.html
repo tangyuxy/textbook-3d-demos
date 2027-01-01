@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>1~9 年级 3D 课本演示</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">3D</div>
+      <div>
+        <h1>1~9 年级 3D 课本演示</h1>
+        <p>小学数学 20 个模块 + 初中跨学科 5 个模块 · 共 25 个</p>
+      </div>
+    </div>
+    <div class="right-tools">
+      <div class="hint"><i></i>拖动旋转 · 滚轮缩放 · 点一点物体</div>
+      <a class="back-link" href="index.html">← 换页面</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="navcol">
+      <div class="chips" id="chips">
+        <button class="chip on" data-grade="">全部</button>
+        <button class="chip" data-grade="一年级">一年级</button>
+        <button class="chip" data-grade="二年级">二年级</button>
+        <button class="chip" data-grade="三年级">三年级</button>
+        <button class="chip" data-grade="四年级">四年级</button>
+        <button class="chip" data-grade="五年级">五年级</button>
+        <button class="chip" data-grade="六年级">六年级</button>
+        <button class="chip" data-grade="七年级">七年级</button>
+        <button class="chip" data-grade="八年级">八年级</button>
+        <button class="chip" data-grade="九年级">九年级</button>
+      </div>
+      <nav id="nav"></nav>
+    </div>
+
+    <section class="stage" id="stage">
+      <canvas id="scene"></canvas>
+      <div class="stage-tag" id="stageTag">拖动旋转</div>
+      <button class="fs-btn" id="fsBtn" title="全屏">⛶</button>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="grade" id="gradeTag">—</span>
+        <h2 id="modTitle">—</h2>
+      </div>
+      <div class="controls" id="controls"></div>
+      <div class="status" id="status">—</div>
+      <div>
+        <div class="sec-title">看什么 · 怎么操作</div>
+        <div class="reading" id="reading"></div>
+      </div>
+      <div class="conclusion" id="conclusion"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script>if(!window.THREE){document.write('<script src="https://fastly.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');}</script>
+<script src="assets/core.js"></script>
+<script src="modules-grade1.js"></script>
+<script src="modules-grade2.js"></script>
+<script src="modules-grade3.js"></script>
+<script src="modules-grade4.js"></script>
+<script src="modules-grade5.js"></script>
+<script src="modules-grade6to9.js"></script>
+<script>APP.start();</script>
+<script>
+/* 年级筛选：只隐藏导航项，不改变模块顺序（哈希定位与点击仍然按模块下标工作） */
+(function () {
+  var chips = document.querySelectorAll('#chips .chip');
+  function apply(grade) {
+    var items = document.querySelectorAll('#nav .nav-item');
+    for (var i = 0; i < items.length; i++) {
+      var g = items[i].dataset.grade || '';
+      items[i].style.display = (!grade || g.indexOf(grade) === 0) ? '' : 'none';
+    }
+  }
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () {
+      for (var k = 0; k < chips.length; k++) chips[k].classList.remove('on');
+      this.classList.add('on');
+      apply(this.dataset.grade);
+    });
+  }
+
+  /* #grade2 / #g2 → 自动切到该年级，并打开该年级第一个模块 */
+  var NAMES = ['', '一年级', '二年级', '三年级', '四年级', '五年级', '六年级', '七年级', '八年级', '九年级'];
+  var m = /^#(?:grade|g)?([1-9])$/.exec(location.hash || '');
+  if (m) {
+    var gname = NAMES[+m[1]];
+    for (var j = 0; j < chips.length; j++) {
+      if (chips[j].dataset.grade === gname) { chips[j].click(); break; }
+    }
+    var items = document.querySelectorAll('#nav .nav-item');
+    for (var n = 0; n < items.length; n++) {
+      if ((items[n].dataset.grade || '').indexOf(gname) === 0) { items[n].click(); break; }
+    }
+  }
+})();
+</script>
+</body>
+</html>
