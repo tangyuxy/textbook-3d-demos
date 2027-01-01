@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>课本 3D 互动演示 · 选年级</title>
+<title>课本 3D 互动演示 · 1~9 年级</title>
 <link rel="stylesheet" href="assets/app.css">
 <style>
   body{overflow:auto}
@@ -27,10 +27,15 @@
   .card h3{margin:10px 0 6px;font-size:19px}
   .card .items{font-size:12.5px;line-height:1.85;color:#9fb2cf;min-height:66px}
   .card .go{margin-top:12px;font-size:12.5px;color:#8fb6ff;font-weight:600}
+  .card.hero-card{grid-column:1/-1;background:linear-gradient(135deg,#1a2c4d,#132039 55%,#0e1a2c);border-color:rgba(76,141,255,.45)}
+  .card.hero-card h3{font-size:24px}
+  .card.hero-card .items{min-height:0;font-size:13px;color:#b9c9e4}
+  .card.hero-card .go{font-size:13.5px;color:#ffd479}
   .card.off{opacity:.55;cursor:default}
   .card.off:hover{transform:none;border-color:rgba(120,160,235,.18)}
   .card.off .go{color:#6f89ad}
   .foot{margin-top:32px;font-size:12.5px;color:#6f89ad;line-height:1.9}
+  .foot code{color:#8fb6ff;font-size:12px}
 </style>
 </head>
 <body>
@@ -39,51 +44,91 @@
     <div class="hero">
       <div>
         <h1>课本 3D 互动演示</h1>
-        <p class="sub">小学到初中的重点难点，做成能拖动、能点、能拆开拼合的 3D 演示。
-          适合课堂投屏、白板讲解和在家自己动手试。每个页面都不需要联网，<em>双击 html 就能用</em>。</p>
+        <p class="sub">从一年级到九年级，把课本里的重点难点做成<em>能拖动、能点、能拆开拼合</em>的 3D 演示。
+          一页装下全部 25 个模块，按年级筛选；适合课堂投屏、白板讲解，也适合孩子自己动手试。<em>双击 html 就能用，不联网也行</em>。</p>
       </div>
-      <div class="badge">单文件离线可用 · 支持全屏投屏</div>
+      <div class="badge">25 个模块 · 单页切年级 · 支持全屏投屏</div>
     </div>
 
     <div class="grid">
-      <a class="card" href="grade1.html">
+      <a class="card hero-card" href="all.html">
+        <div class="num">GRADE 01 - 09 · 全部</div>
+        <h3>1~9 年级 · 25 个模块（合并页）</h3>
+        <div class="items">小学数学 20 个：立体图形 / 钟表 / 凑十法 / 乘法的意义 / 乘法口诀表 / 角的初步认识 / 长方形的周长面积 /
+          分数的初步认识 / 倍的认识 / 千克与克 / 角的度量 / 小数的意义 / 平行与垂直 / 三角形内角和 / 平行四边形 /
+          平行四边形、三角形、梯形的面积 / 长方体的体积 / 正方体展开图 …<br>
+          初中跨学科 5 个：圆柱圆锥体积（六）· 地球自转昼夜（七）· 滑轮与滑轮组（八）· 分子三维结构（九）</div>
+        <div class="go">进入合并页 →（顶部胶囊按年级筛选）</div>
+      </a>
+
+      <a class="card" href="all.html#grade1">
         <div class="num">GRADE 01</div>
         <h3>一年级</h3>
         <div class="items">认识立体图形 · 认识钟表 · 凑十法 · 立体图形的脚印 · 分一分</div>
         <div class="go">进入演示 →</div>
       </a>
 
-      <a class="card" href="grade5.html">
+      <a class="card" href="all.html#grade2">
+        <div class="num">GRADE 02</div>
+        <h3>二年级</h3>
+        <div class="items">乘法的意义 · 乘法口诀表 · 角的初步认识 · 10 个一是一个十 · 轴对称图形</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="all.html#grade3">
+        <div class="num">GRADE 03</div>
+        <h3>三年级</h3>
+        <div class="items">长方形的周长 · 长方形的面积 · 分数的初步认识 · 倍的认识 · 千克与克</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="all.html#grade4">
+        <div class="num">GRADE 04</div>
+        <h3>四年级</h3>
+        <div class="items">角的度量 · 小数的意义 · 平行与垂直 · 三角形的内角和 · 平行四边形的不稳定性</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="all.html#grade5">
         <div class="num">GRADE 05</div>
         <h3>五年级</h3>
-        <div class="items">平行四边形的面积 · 三角形的面积 · 梯形的面积 · 长方体的体积 · 从不同方向看</div>
+        <div class="items">平行四边形的面积 · 三角形的面积 · 梯形的面积 · 长方体的体积 · 从不同方向看 · 正方体展开图</div>
         <div class="go">进入演示 →</div>
       </a>
 
-      <a class="card" href="课本3D互动演示.html">
-        <div class="num">GRADE 06-09</div>
-        <h3>六 ~ 九年级</h3>
-        <div class="items">圆柱圆锥的体积 · 正方体展开折叠 · 地球自转与昼夜 · 滑轮与滑轮组 · 分子三维结构</div>
+      <a class="card" href="all.html#grade6">
+        <div class="num">GRADE 06</div>
+        <h3>六年级</h3>
+        <div class="items">圆柱与圆锥的体积（等底等高，圆锥是圆柱的 1/3）</div>
         <div class="go">进入演示 →</div>
       </a>
 
-      <div class="card off">
-        <div class="num">GRADE 02-04</div>
-        <h3>二 ~ 四年级</h3>
-        <div class="items">乘法口诀 · 长方形的周长面积 · 角的度量 · 小数的意义 · 分数初步认识</div>
-        <div class="go">待补齐</div>
-      </div>
+      <a class="card" href="all.html#grade7">
+        <div class="num">GRADE 07 · 地理</div>
+        <h3>七年级</h3>
+        <div class="items">地球自转与昼夜交替 · 晨昏线 · 观察点当地时间</div>
+        <div class="go">进入演示 →</div>
+      </a>
 
-      <div class="card off">
-        <div class="num">GRADE 07-09</div>
-        <h3>初中物理化学</h3>
-        <div class="items">力的合成 · 电学电路 · 透镜成像 · 原子与分子 · 化学反应过程</div>
-        <div class="go">待补齐</div>
-      </div>
+      <a class="card" href="all.html#grade8">
+        <div class="num">GRADE 08 · 物理</div>
+        <h3>八年级</h3>
+        <div class="items">定滑轮 · 动滑轮 · 滑轮组（省力与改变方向）</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="all.html#grade9">
+        <div class="num">GRADE 09 · 化学</div>
+        <h3>九年级</h3>
+        <div class="items">分子三维结构（水分子 104.5° 键角等）</div>
+        <div class="go">进入演示 →</div>
+      </a>
     </div>
 
     <div class="foot">
-      操作：拖动旋转 · 滚轮缩放 · 点一点物体 · 右下角 ⛶ 全屏（投屏或白板演示时用全屏）。
+      操作：拖动旋转 · 滚轮缩放 · 点一点物体 · 右下角 ⛶ 全屏（投屏或白板演示时用全屏）。<br>
+      离线单文件：<code>全年级3D互动演示.html</code>（双击即用，可拷到任意电脑）　·　
+      分年级旧页仍可用：<code>grade1.html</code> / <code>grade5.html</code> / <code>课本3D互动演示.html</code>
     </div>
   </div>
 </div>
