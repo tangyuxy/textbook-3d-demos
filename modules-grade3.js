@@ -494,11 +494,11 @@
      ===================================================== */
   APP.add({
     key: 'kg', no: '05', name: '千克与克', grade: '三年级 · 数学',
-    title: '1 千克 = 1000 克，天平怎么才算平？', tip: '点「加 500 克砥码」· 拖动旋转',
+    title: '1 千克 = 1000 克，天平怎么才算平？', tip: '点「加 500 克砝码」· 拖动旋转',
     reading: '<p>比较轻重可以用天平。</p>' +
       '<ul>' +
       '<li>左边放一袋米，重 <em>1 千克</em>。</li>' +
-      '<li>右边一个一个加 <em>500 克</em>的砥码。</li>' +
+      '<li>右边一个一个加 <em>500 克</em>的砝码。</li>' +
       '<li>天平两边一样高，就是两边一样重。</li>' +
       '</ul>',
     conclusion: '1 千克 = 1000 克，两个 500 克加起来正好 1 千克。' +
@@ -553,7 +553,7 @@
       bagLb.position.set(0, 0.95, 0);
       panL.add(bagLb);
 
-      // 右边的砥码
+      // 右边的砝码
       const weights = [];
       for (let i = 0; i < 3; i++) {
         const w = new T.Mesh(new T.BoxGeometry(0.34, 0.16, 0.34), std(0x8fa0bd, { metalness: 0.65, roughness: 0.3 }));
@@ -594,7 +594,7 @@
         group: g,
         view: { radius: 8.6, theta: 0.16, phi: 1.3, target: new T.Vector3(0, 1.7, 0) },
         controls: [
-          { type: 'button', label: '加 500 克砥码', onClick: function () { apply(state.n + 1); } },
+          { type: 'button', label: '加 500 克砝码', onClick: function () { apply(state.n + 1); } },
           { type: 'button', label: '拿掉一个', ghost: true, onClick: function () { apply(state.n - 1); } },
           { type: 'button', label: '全部清空', ghost: true, onClick: function () { apply(0); } }
         ],
@@ -609,13 +609,13 @@
         const right = state.n * 500;
         if (right < state.leftG) {
           APP.setStatus('左边 <b>1 千克（1000 克）</b>，右边 <b>' + right + ' 克</b> —— 左边重，天平的左端沉下去。<br>' +
-            '还要再加 <b>' + ((state.leftG - right) / 500) + '</b> 个 500 克砥码。');
+            '还要再加 <b>' + ((state.leftG - right) / 500) + '</b> 个 500 克砝码。');
         } else if (right === state.leftG) {
-          APP.setStatus('两个 500 克砥码加到右边，天平终于<b>一样高</b>了：<br>' +
+          APP.setStatus('两个 500 克砝码加到右边，天平终于<b>一样高</b>了：<br>' +
             '<b>500 克 + 500 克 = 1000 克 = 1 千克</b><br>' +
             '<span class="k">1 千克 = 1000 克</span>');
         } else {
-          APP.setStatus('右边 <b>' + right + ' 克</b>比左边重了，天平向右沉 —— 砥码放多了。');
+          APP.setStatus('右边 <b>' + right + ' 克</b>比左边重了，天平向右沉 —— 砝码放多了。');
         }
       }
 
