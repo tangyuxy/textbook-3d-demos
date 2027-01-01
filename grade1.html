@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>一年级 3D 课本演示</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">1</div>
+      <div>
+        <h1>一年级 3D 课本演示</h1>
+        <p>认识图形 · 认识钟表 · 凑十法 · 分一分</p>
+      </div>
+    </div>
+    <div class="right-tools">
+      <div class="hint"><i></i>拖动旋转 · 滚轮缩放 · 点一点物体</div>
+      <a class="back-link" href="index.html">← 换年级</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="nav"></nav>
+
+    <section class="stage" id="stage">
+      <canvas id="scene"></canvas>
+      <div class="stage-tag" id="stageTag">拖动旋转</div>
+      <button class="fs-btn" id="fsBtn" title="全屏">⛶</button>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="grade" id="gradeTag">一年级 · 数学</span>
+        <h2 id="modTitle">—</h2>
+      </div>
+      <div class="controls" id="controls"></div>
+      <div class="status" id="status">—</div>
+      <div>
+        <div class="sec-title">看什么 · 怎么操作</div>
+        <div class="reading" id="reading"></div>
+      </div>
+      <div class="conclusion" id="conclusion"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script>if(!window.THREE){document.write('<script src="https://fastly.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');}</script>
+<script src="assets/core.js"></script>
+<script src="modules-grade1.js"></script>
+<script>APP.start();</script>
+</body>
+</html>
