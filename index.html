@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课本 3D 互动演示 · 选年级</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body{overflow:auto}
+  #app{height:auto;min-height:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:38px 26px 60px}
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+  .hero h1{margin:0;font-size:30px;letter-spacing:.5px}
+  .hero .sub{margin:10px 0 0;font-size:13.5px;line-height:1.9;color:#9fb2cf;max-width:640px}
+  .hero .sub em{font-style:normal;color:#ffd479;font-weight:600}
+  .badge{font-size:12px;color:#8fb6ff;background:rgba(76,141,255,.14);border:1px solid rgba(76,141,255,.32);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+  .card{
+    display:block;text-decoration:none;color:inherit;border-radius:18px;padding:20px 20px 18px;
+    background:linear-gradient(165deg,#16233a,#101a2b 60%,#0d1626);
+    border:1px solid rgba(120,160,235,.18);transition:.2s;position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle,rgba(76,141,255,.28),transparent 70%);opacity:.9}
+  .card:hover{border-color:rgba(76,141,255,.55);transform:translateY(-3px)}
+  .card .num{font-size:12px;font-weight:800;letter-spacing:1px;color:#6f89ad}
+  .card h3{margin:10px 0 6px;font-size:19px}
+  .card .items{font-size:12.5px;line-height:1.85;color:#9fb2cf;min-height:66px}
+  .card .go{margin-top:12px;font-size:12.5px;color:#8fb6ff;font-weight:600}
+  .card.off{opacity:.55;cursor:default}
+  .card.off:hover{transform:none;border-color:rgba(120,160,235,.18)}
+  .card.off .go{color:#6f89ad}
+  .foot{margin-top:32px;font-size:12.5px;color:#6f89ad;line-height:1.9}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>课本 3D 互动演示</h1>
+        <p class="sub">小学到初中的重点难点，做成能拖动、能点、能拆开拼合的 3D 演示。
+          适合课堂投屏、白板讲解和在家自己动手试。每个页面都不需要联网，<em>双击 html 就能用</em>。</p>
+      </div>
+      <div class="badge">单文件离线可用 · 支持全屏投屏</div>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="grade1.html">
+        <div class="num">GRADE 01</div>
+        <h3>一年级</h3>
+        <div class="items">认识立体图形 · 认识钟表 · 凑十法 · 立体图形的脚印 · 分一分</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="grade5.html">
+        <div class="num">GRADE 05</div>
+        <h3>五年级</h3>
+        <div class="items">平行四边形的面积 · 三角形的面积 · 梯形的面积 · 长方体的体积 · 从不同方向看</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <a class="card" href="课本3D互动演示.html">
+        <div class="num">GRADE 06-09</div>
+        <h3>六 ~ 九年级</h3>
+        <div class="items">圆柱圆锥的体积 · 正方体展开折叠 · 地球自转与昼夜 · 滑轮与滑轮组 · 分子三维结构</div>
+        <div class="go">进入演示 →</div>
+      </a>
+
+      <div class="card off">
+        <div class="num">GRADE 02-04</div>
+        <h3>二 ~ 四年级</h3>
+        <div class="items">乘法口诀 · 长方形的周长面积 · 角的度量 · 小数的意义 · 分数初步认识</div>
+        <div class="go">待补齐</div>
+      </div>
+
+      <div class="card off">
+        <div class="num">GRADE 07-09</div>
+        <h3>初中物理化学</h3>
+        <div class="items">力的合成 · 电学电路 · 透镜成像 · 原子与分子 · 化学反应过程</div>
+        <div class="go">待补齐</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      操作：拖动旋转 · 滚轮缩放 · 点一点物体 · 右下角 ⛶ 全屏（投屏或白板演示时用全屏）。
+    </div>
+  </div>
+</div>
+</body>
+</html>
