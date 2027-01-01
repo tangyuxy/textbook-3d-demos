@@ -155,4 +155,24 @@ input[type=range]::-webkit-slider-thumb{
   .nav-item .gr{display:none}
   .stage{height:56vh;min-height:340px}
   .panel{max-height:none}
+  .navcol{display:contents}
+  .chips{overflow-x:auto;flex-wrap:nowrap}
+  .chip{flex:0 0 auto}
+}
+
+/* ---------- 年级筛选（全年级合并页用） ---------- */
+.navcol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.navcol nav{flex:1 1 auto;min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+.chip{
+  font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:#b9cbe6;cursor:pointer;font-family:inherit;transition:.16s;
+}
+.chip:hover{border-color:rgba(76,141,255,.45);color:#fff}
+.chip.on{background:linear-gradient(180deg,#3f7ef0,#2f63cc);border-color:#5c96ff;color:#fff}
+
+@media (max-width:1080px){
+  .navcol{display:contents}
+  .chips{overflow-x:auto;flex-wrap:nowrap}
+  .chip{flex:0 0 auto}
 }
