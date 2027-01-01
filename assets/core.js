@@ -1,10 +1,10 @@
-/* =======================================================
+/* =========================================================
    课本3D互动演示 · 公共内核
    用法：
      APP.add({key,name,no,grade,title,reading,conclusion,build});
      APP.start();
    build() 返回 {group, view, controls, update, onReady, onActivate, pickables, onPick}
-   ======================================================= */
+   ========================================================= */
 window.APP = (function () {
   'use strict';
 
@@ -334,6 +334,8 @@ window.APP = (function () {
       b.className = 'nav-item';
       b.innerHTML = '<span class="no">' + (def.no || ('0' + (i + 1))) + '</span><span><span class="nm">' +
         def.name + '</span><span class="gr">' + (def.grade || '') + '</span></span>';
+      b.dataset.grade = def.grade || '';
+      b.dataset.key = def.key || '';
       b.addEventListener('click', function () { activate(i); });
       navEl.appendChild(b);
     });
@@ -368,6 +370,7 @@ window.APP = (function () {
     THREE: THREE,
     scene: scene,
     camera: camera,
+    lights: { hemi: hemi, keyLight: keyLight, rimLight: rimLight },
     add: function (def) { MODULES.push(def); },
     start: start,
     setStatus: setStatus,
